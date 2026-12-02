@@ -1,0 +1,191 @@
+:root {
+    --morado: #5b21b6;
+    --violeta-suave: #ede9fe;
+    --azul-cielo: #f0f9ff;
+    --azul-borde: #bae6fd;
+    --rosa-suave: #fdf2f8;
+    --rosa-borde: #fbcfe8;
+    --rosa-texto: #9d174d;
+    --fondo: #f8fafc;
+    --tarjeta: #ffffff;
+    --texto: #1e293b;
+    --texto-suave: #64748b;
+    --borde: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    min-height: 100vh;
+}
+
+.topbar {
+    background-color: var(--tarjeta);
+    border-bottom: 1px solid var(--borde);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar-titulo {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--morado);
+}
+
+.contenedor {
+    max-width: 880px;
+    margin: 28px auto;
+    padding: 0 16px;
+}
+
+.tarjeta {
+    background-color: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.tarjeta-login {
+    max-width: 400px;
+    margin: 48px auto;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 1.15rem;
+    color: var(--texto);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    background-color: var(--tarjeta);
+    color: var(--texto);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--morado);
+}
+
+.btn {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: bold;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.btn-primario {
+    background-color: var(--morado);
+    color: #ffffff;
+}
+
+.btn-primario:hover {
+    background-color: #4c1d95;
+}
+
+.btn-secundario {
+    background-color: var(--azul-cielo);
+    color: var(--texto);
+    border-color: var(--azul-borde);
+}
+
+.btn-secundario:hover {
+    background-color: #e0f2fe;
+}
+
+.btn-peligro {
+    background-color: var(--rosa-suave);
+    color: var(--rosa-texto);
+    border-color: var(--rosa-borde);
+}
+
+.btn-peligro:hover {
+    background-color: #fce7f3;
+}
+
+.btn-salir {
+    background-color: var(--violeta-suave);
+    color: var(--morado);
+    border-color: #ddd6fe;
+}
+
+.mensajes {
+    margin-bottom: 14px;
+}
+
+.alerta {
+    background-color: var(--violeta-suave);
+    border: 1px solid #ddd6fe;
+    color: var(--morado);
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.barra-busqueda {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.lista-alumnos {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0 0;
+}
+
+.lista-alumnos li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    background-color: var(--tarjeta);
+}
+
+.lista-alumnos a {
+    color: var(--morado);
+    text-decoration: none;
+}
+
+.lista-alumnos a:hover {
+    text-decoration: underline;
+}
+
+.acciones {
+    display: flex;
+    gap: 8px;
+}
+
+.error-texto {
+    color: var(--rosa-texto);
+    font-size: 0.88rem;
+    margin-top: 8px;
+}

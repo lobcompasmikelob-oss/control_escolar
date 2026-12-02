@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Alumnos - Control Escolar{% endblock %}
+
+{% block content %}
+<div class="tarjeta">
+    <h2>Lista de Alumnos</h2>
+
+    <form method="get" action="" class="barra-busqueda">
+        <input type="text" name="q" value="{{ query }}" placeholder="Buscar por nombre o apellido...">
+        <button type="submit" class="btn btn-primario">Buscar</button>
+        {% if query %}
+            <a href="{% url 'lista_alumnos' %}" class="btn btn-secundario">Limpiar búsqueda</a>
+        {% endif %}
+    </form>
+
+    <a href="{% url 'nuevo_alumno' %}" class="btn btn-primario">+ Nuevo alumno</a>
+
+    <ul class="lista-alumnos">
+        {% for alumno in alumnos %}
+            <li>
+                <div>
+                    <a href="{% url 'detalle_alumno' alumno.id %}">
+                        <strong>{{ alumno.apellidos }} {{ alumno.nombre }}</strong>
+                    </a>
+                    <span>- Matrícula: {{ alumno.matricula }}</span>
+                </div>
+                <div class="acciones">
+                    <a href="{% url 'editar_alumno' alumno.pk %}" class="btn btn-secundario">Editar</a>
+                    <a href="{% url 'baja_alumno' alumno.pk %}" class="btn btn-peligro">Eliminar</a>
+                </div>
+            </li>
+        {% empty %}
+            <li>No hay alumnos registrados en el sistema o no coinciden con la búsqueda.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

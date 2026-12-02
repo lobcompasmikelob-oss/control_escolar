@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Total de Alumnos por Grupo</title>
+</head>
+<body>
+
+    <h1>Resumen de Alumnos por Grupo</h1>
+    <a href="{% url 'lista_alumnos' %}">← Volver a la lista de alumnos</a>
+    <br><br>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Grupo</th>
+            <th>Semestre</th>
+            <th>Total de Alumnos</th>
+        </tr>
+        {% for grupo in grupos %}
+        <tr>
+            <td>{{ grupo.nombre }}</td>
+            <td>{{ grupo.semestre }}</td>
+            <td><strong>{{ grupo.total_alumnos }}</strong></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No hay grupos registrados.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

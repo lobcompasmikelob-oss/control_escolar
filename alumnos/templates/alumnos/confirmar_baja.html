@@ -1,0 +1,6 @@
+<h2>¿Dar de baja a {{ object }}?</h2>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Sí, dar de baja</button>
+  <a href="{% url 'lista_alumnos' %}">Cancelar</a>
+</form>
