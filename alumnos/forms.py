@@ -10,6 +10,11 @@ class AlumnoForm(forms.ModelForm):
         widgets = {
             'fecha_nacimiento': forms.DateInput(attrs={'type': 'date'}),
         }
+        error_messages = {
+            'matricula': {
+                'unique': "No puedes poner matrículas repetidas.",
+            },
+        }
 
     def clean_fecha_nacimiento(self):
         fecha = self.cleaned_data.get('fecha_nacimiento')
